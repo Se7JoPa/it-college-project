@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание 2 курс | ИТ-платформа Рыбинск</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #9b59b6;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gold-color: #f1c40f;
+            --success-color: #2ecc71;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7ec 100%);
+            color: var(--dark-color);
+            min-height: 100vh;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(90deg, var(--primary-color) 0%, #1a2530 100%);
+            color: white;
+            padding: 25px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%239b59b6' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            height: 70px;
+            width: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-size: 16px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .current-date {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .current-date .day {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .current-date .date {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            position: relative;
+        }
+
+        .main-title h2 {
+            font-size: 36px;
+            color: var(--primary-color);
+            display: inline-block;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .main-title h2::before, .main-title h2::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-color));
+        }
+
+        .main-title h2::before {
+            right: 100%;
+        }
+
+        .main-title h2::after {
+            left: 100%;
+            background: linear-gradient(90deg, var(--accent-color), transparent);
+        }
+
+        .group-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .group-btn {
+            padding: 15px 40px;
+            background: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            color: var(--primary-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .group-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .group-btn span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .group-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .group-btn.active {
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            color: white;
+        }
+
+        .group-btn.active::before {
+            opacity: 1;
+        }
+
+        /* Schedule Styles */
+        .schedule-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .day-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .day-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .day-card.current {
+            border: 3px solid var(--gold-color);
+        }
+
+        .day-header {
+            background: linear-gradient(90deg, var(--primary-color), var(--dark-color));
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .day-header h3 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .day-header .date {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .lessons {
+            padding: 20px;
+        }
+
+        .lesson {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        .lesson:hover {
+            background-color: #f9f9f9;
+        }
+
+        .lesson:last-child {
+            border-bottom: none;
+        }
+
+        .lesson-time {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lesson-time i {
+            font-size: 16px;
+        }
+
+        .lesson-discipline {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+        }
+
+        .lesson-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .lesson-details div {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .lesson-details i {
+            font-size: 12px;
+        }
+
+        .parallel-info {
+            background: linear-gradient(90deg, rgba(155, 89, 182, 0.1), rgba(52, 152, 219, 0.1));
+            border-left: 4px solid var(--accent-color);
+            padding: 12px 15px;
+            margin-top: 10px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            padding-top: 30px;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-logo {
+            height: 40px;
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .main-title h2 {
+                font-size: 30px;
+            }
+            
+            .main-title h2::before, .main-title h2::after {
+                width: 80px;
+            }
+            
+            .group-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .group-btn {
+                width: 80%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .schedule-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-title h2 {
+                font-size: 26px;
+            }
+            
+            .main-title h2::before, .main-title h2::after {
+                width: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <!-- Логотип ИТ-платформа Рыбинск из папки images -->
+                    <img src="images/logo.png" alt="ИТ-платформа Рыбинск" class="logo" id="headerLogo">
+                    <div class="logo-text">
+                        <h1>ИТ-платформа Рыбинск</h1>
+                        <p>Второй курс • Программирование</p>
+                    </div>
+                </div>
+                <div class="current-date">
+                    <div class="day" id="currentDay">Понедельник</div>
+                    <div class="date" id="currentDate">11 сентября 2023</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="main-title">
+            <h2>Расписание занятий</h2>
+        </div>
+
+        <div class="group-selector">
+            <button class="group-btn active" id="group1Btn" data-group="1">Группа 1</button>
+            <button class="group-btn" id="group2Btn" data-group="2">Группа 2</button>
+        </div>
+
+        <div class="schedule-container" id="scheduleContainer">
+            <!-- Расписание будет генерироваться JavaScript -->
+        </div>
+    </main>
+
+    <footer class="container">
+        <!-- Логотип из папки images для футера -->
+        <img src="images/logo-footer.png" alt="ИТ-платформа Рыбинск" class="footer-logo" id="footerLogo">
+        <p>Расписание занятий для студентов второго курса направления "Программирование"</p>
+        <p>© 2023 ИТ-платформа Рыбинск. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Данные расписания для двух групп
+        const scheduleData = {
+            group1: {
+                monday: [
+                    { time: "13:30 - 15:05", discipline: "Высшая математика", room: "ЭпСилон", teacher: "Федорова О.Н." },
+                    { time: "15:15 - 16:50", discipline: "Теория вероятности и мат. статистика", room: "ЭПСИЛОН", teacher: "Федорова О.Н." },
+                    { time: "17:30 - 19:05 ", discipline: "Алгоритмизация и программирование", room: "ЭПСИЛОН", teacher: "Смирнов В.Б." },
+                    { time: "19:00 - 20:35", discipline: "Алгоритмизация и программирование", room: "ЭПСИЛОН", teacher: "Смирнов В.Б." }
+                ],
+                tuesday: [
+                    { time: "10:15 - 11:50", discipline: "Иностранный язык в ПД", room: "Альфа", teacher: "Мищенко М.В.", parallel: "Группа 2: Компьютерная графика, Омега, Кудрявцева Е.В" },
+                    { time: "12:00 - 13:35", discipline: "Иностранный язык в ПД", room: "Альфа", teacher: "Мищенко М.В.", parallel: "Группа 2: Компьютерная графика, Омега, Кудрявцева Е.В" },
+                    { time: "14:05 -  15:40", discipline: "Безопасность жизнедеятельности", room: "Альфа", teacher: "Волков Л.В." }
+                ],
+                wednesday: [
+                    { time: "14:00 - 15:35", discipline: "Исправления", room: "ЭПСИЛОН", teacher: "Федорова О.Н." },
+                    { time: "15:15 - 16:50", discipline: "Теория вероятности и мат. статистика", room: "ЭПСИЛОН", teacher: "Федорова О.Н." },
+                    { time: "17:30 - 19:05", discipline: "Алгоритмизация и программирование", room: "ЭПСИЛОН", teacher: "Смирнов В.Б." },
+                    { time: "19:00 - 20:35", discipline: "Алгоритмизация и программирование", room: "ЭПСИЛОН", teacher: "Смирнов В.Б." }
+                ],
+                thursday: [
+                    { time: "16:00 - 17:35", discipline: "Информационные технологии в ПД", room: "Альфа", teacher: "Окладникова М.Н." },
+                    { time: "17:45 - 19:20", discipline: "Компьютерные сети", room: "Студия", teacher: "Потемкин М." }
+                ],
+                friday: [
+                    { time: "12:30 - 14:05", discipline: "Высшая математика", room: "Эпсилон", teacher: "Федорова О.Н." },
+                    { time: "14:05 - 15:40", discipline: "Физическая культура", room: "Спортзал", teacher: "" }
+                ],
+                saturday: [
+                    { time: "8:30 - 10:05", discipline: "Компьютерные сети", room: "Студия", teacher: "Потемкин М." },
+                    { time: "10:15 - 11:50", discipline: "Архитектура", room: "Студия", teacher: "Потемкин М." },
+                    { time: "12:30 - 14:05", discipline: "Программное обеспечение КС и веб-серверов", room: "", teacher: "Волков Д.В." },
+                    { time: "14:14 - 15:49", discipline: "Программное обеспечение КС и веб-серверов", room: "", teacher: "Волков Д.В." }
+                ]
+            },
+            group2: {
+                monday: [
+                    { time: "13:30 - 15:05", discipline: "Высшая математика", room: "ЭпСилон", teacher: "Федорова О.Н." },
+                    { time: "15:15 - 16:50", discipline: "Теория вероятности и мат. статистика", room: "ЭПСИЛОН", teacher: "Федорова О.Н." },
+                    { time: "17:30 - ", discipline: "Алгоритмизация и программирование", room: "ЭПСИЛОН", teacher: "Смирнов В.Б." }
+                ],
+                tuesday: [
+                    { time: "10:15", discipline: "Компьютерная графика", room: "Омега", teacher: "Кудрявцева Е.В.", parallel: "Группа 1: Иностранный язык в ПД, Альфа, Мищенко М.В." },
+                    { time: "12:00", discipline: "Компьютерная графика", room: "Омега", teacher: "Кудрявцева Е.В.", parallel: "Группа 1: Иностранный язык в ПД, Альфа, Мищенко М.В." },
+                    { time: "14:05", discipline: "Безопасность жизнедеятельности", room: "Альфа", teacher: "Волков Л.В." }
+                ],
+                wednesday: [
+                    { time: "14:00", discipline: "Исправления", room: "ЭПСИЛОН", teacher: "Федорова О.Н." },
+                    { time: "15:15", discipline: "Теория вероятности и мат. статистика", room: "ЭПСИЛОН", teacher: "Федорова О.Н." },
+                    { time: "17:30", discipline: "Алгоритмизация и программирование", room: "ЭПСИЛОН", teacher: "Смирнов В.Б." }
+                ],
+                thursday: [
+                    { time: "16:00", discipline: "Информационные технологии в ПД", room: "Альфа", teacher: "Окладникова М.Н." },
+                    { time: "17:45", discipline: "Компьютерные сети", room: "Студия", teacher: "Потемкин М." }
+                ],
+                friday: [
+                    { time: "12:30", discipline: "Высшая математика", room: "Эпсилон", teacher: "Федорова О.Н." },
+                    { time: "14:05", discipline: "Физическая культура", room: "Спортзал", teacher: "" }
+                ],
+                saturday: [
+                    { time: "8:30", discipline: "Компьютерные сети", room: "Студия", teacher: "Потемкин М." },
+                    { time: "10:15", discipline: "Архитектура", room: "Студия", teacher: "Потемкин М." },
+                    { time: "12:30", discipline: "Программное обеспечение КС и веб-серверов", room: "", teacher: "Волков Д.В." }
+                ]
+            }
+        };
+
+        // Названия дней на русском
+        const days = {
+            monday: { name: "Понедельник", short: "Пн" },
+            tuesday: { name: "Вторник", short: "Вт" },
+            wednesday: { name: "Среда", short: "Ср" },
+            thursday: { name: "Четверг", short: "Чт" },
+            friday: { name: "Пятница", short: "Пт" },
+            saturday: { name: "Суббота", short: "Сб" },
+            sunday: { name: "Воскресенье", short: "Вс" }
+        };
+
+        // Текущая дата и день
+        const now = new Date();
+        const daysOfWeek = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+        const currentDayName = daysOfWeek[now.getDay()];
+        
+        // Обновляем текущий день в шапке
+        document.getElementById('currentDay').textContent = currentDayName;
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('ru-RU', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+
+        // Определяем текущий день для выделения
+        let currentDayKey = '';
+        switch(currentDayName) {
+            case 'Понедельник': currentDayKey = 'monday'; break;
+            case 'Вторник': currentDayKey = 'tuesday'; break;
+            case 'Среда': currentDayKey = 'wednesday'; break;
+            case 'Четверг': currentDayKey = 'thursday'; break;
+            case 'Пятница': currentDayKey = 'friday'; break;
+            case 'Суббота': currentDayKey = 'saturday'; break;
+        }
+
+        // Функция для загрузки изображения с обработкой ошибок
+        function loadImage(elementId, imagePath, fallbackText) {
+            const img = document.getElementById(elementId);
+            if (img) {
+                img.onerror = function() {
+                    console.warn(`Не удалось загрузить изображение: ${imagePath}`);
+                    // Создаем текстовую замену если изображение не найдено
+                    const parent = img.parentElement;
+                    if (parent && fallbackText) {
+                        const textElement = document.createElement('div');
+                        textElement.style.cssText = `
+                            color: white;
+                            font-weight: bold;
+                            font-size: 20px;
+                            padding: 10px;
+                        `;
+                        textElement.textContent = fallbackText;
+                        parent.insertBefore(textElement, img);
+                        img.style.display = 'none';
+                    }
+                };
+                img.src = imagePath;
+            }
+        }
+
+        // Загружаем логотипы из папки images
+        loadImage('headerLogo', 'images/logo.png', 'ИТ-ПЛАТФОРМА РЫБИНСК');
+        loadImage('footerLogo', 'images/logo-footer.png', 'ИТ-ПЛАТФОРМА РЫБИНСК');
+
+        // Отображаем расписание
+        let currentGroup = 'group1';
+        
+        function renderSchedule(group) {
+            const container = document.getElementById('scheduleContainer');
+            container.innerHTML = '';
+            
+            const schedule = scheduleData[group];
+            
+            // Порядок отображения дней недели
+            const dayOrder = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+            
+            dayOrder.forEach(dayKey => {
+                if (schedule[dayKey]) {
+                    const dayData = schedule[dayKey];
+                    const dayName = days[dayKey].name;
+                    
+                    const dayCard = document.createElement('div');
+                    dayCard.className = `day-card ${currentDayKey === dayKey ? 'current' : ''}`;
+                    
+                    let lessonsHTML = '';
+                    dayData.forEach(lesson => {
+                        lessonsHTML += `
+                            <div class="lesson">
+                                <div class="lesson-time">
+                                    <i class="far fa-clock"></i>
+                                    ${lesson.time}
+                                </div>
+                                <div class="lesson-discipline">${lesson.discipline}</div>
+                                <div class="lesson-details">
+                                    <div><i class="fas fa-door-open"></i> ${lesson.room}</div>
+                                    <div><i class="fas fa-chalkboard-teacher"></i> ${lesson.teacher}</div>
+                                </div>
+                                ${lesson.parallel ? `<div class="parallel-info">${lesson.parallel}</div>` : ''}
+                            </div>
+                        `;
+                    });
+                    
+                    dayCard.innerHTML = `
+                        <div class="day-header">
+                            <h3>${dayName}</h3>
+                            <div class="date">${days[dayKey].short} • ${dayData.length} ${getLessonWord(dayData.length)}</div>
+                        </div>
+                        <div class="lessons">
+                            ${lessonsHTML}
+                        </div>
+                    `;
+                    
+                    container.appendChild(dayCard);
+                }
+            });
+        }
+        
+        // Функция для правильного склонения слова "пара"
+        function getLessonWord(count) {
+            if (count % 10 === 1 && count % 100 !== 11) {
+                return 'пара';
+            } else if ([2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100)) {
+                return 'пары';
+            } else {
+                return 'пар';
+            }
+        }
+        
+        // Инициализация расписания
+        renderSchedule(currentGroup);
+        
+        // Обработчики для переключения групп
+        function setActiveGroup(groupNumber) {
+            // Снимаем активный класс со всех кнопок
+            document.querySelectorAll('.group-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Добавляем активный класс выбранной кнопке
+            const activeBtn = document.querySelector(`.group-btn[data-group="${groupNumber}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            
+            // Устанавливаем текущую группу и перерисовываем расписание
+            currentGroup = `group${groupNumber}`;
+            renderSchedule(currentGroup);
+        }
+        
+        // Назначаем обработчики событий
+        document.getElementById('group1Btn').addEventListener('click', () => setActiveGroup(1));
+        document.getElementById('group2Btn').addEventListener('click', () => setActiveGroup(2));
+        
+        // Сохраняем выбранную группу в localStorage
+        function saveSelectedGroup() {
+            localStorage.setItem('selectedGroup', currentGroup);
+        }
+        
+        // Загружаем выбранную группу из localStorage
+        function loadSelectedGroup() {
+            const savedGroup = localStorage.getItem('selectedGroup');
+            if (savedGroup && (savedGroup === 'group1' || savedGroup === 'group2')) {
+                const groupNumber = savedGroup === 'group1' ? 1 : 2;
+                setActiveGroup(groupNumber);
+            }
+        }
+        
+        // Загружаем сохраненную группу при загрузке страницы
+        window.addEventListener('DOMContentLoaded', loadSelectedGroup);
+        
+        // Сохраняем группу при изменении
+        document.querySelectorAll('.group-btn').forEach(btn => {
+            btn.addEventListener('click', saveSelectedGroup);
+        });
+    </script>
+</body>
+</html>
